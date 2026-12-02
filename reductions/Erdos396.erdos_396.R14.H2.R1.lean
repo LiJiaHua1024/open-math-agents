@@ -41,20 +41,10 @@ def H2 : Prop :=
           (p ^ 2 ≤ n - i ∧ p ∣ Nat.centralBinom ((n - i) / p))
 
 theorem main : H1 → H2 → OMA.R_Erdos396_erdos_396_R14.H2 := by
-  dsimp only [H1, H2, OMA.R_Erdos396_erdos_396_R14.H2]
   intro h1 h2 k
-  obtain ⟨B, hB, hrest⟩ := h2 k
-  dsimp only at hrest
-  obtain ⟨T, G, hGT, hcard, hG⟩ := hrest
-  refine ⟨B, hB, ?_⟩
-  dsimp only
-  refine ⟨T, G, hGT, hcard, ?_⟩
-  intro t ht p hp hBp
-  dsimp only
-  intro i hik hpdvd
-  have hG' := hG t ht p hp hBp
-  dsimp only at hG'
-  rcases hG' i hik hpdvd with ⟨hlt, h2q⟩ | ⟨_, hdvd⟩
+  obtain ⟨B, hB, T, G, hGT, hcard, hG⟩ := h2 k
+  refine ⟨B, hB, T, G, hGT, hcard, fun t ht p hp hBp i hik hpdvd => ?_⟩
+  rcases hG t ht p hp hBp i hik hpdvd with ⟨hlt, h2q⟩ | ⟨_, hdvd⟩
   · exact h1 p _ hp hpdvd hlt h2q
   · exact hdvd
 
